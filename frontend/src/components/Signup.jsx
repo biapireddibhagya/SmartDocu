@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import api from "./api";
+import api from "../api";
 
 function Signup({ onShowLogin }) {
   const [name, setName] = useState("");

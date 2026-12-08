@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import api from "./api";
+import api from "../api";
 
 function Login({ onLogin, onShowSignup }) {
   const [email, setEmail] = useState("");
@@ -15,7 +15,7 @@ function Login({ onLogin, onShowSignup }) {
      const response = await api.post("/login", {
   email,
   password
-});
+       });
       const token = response.data.token;
       localStorage.setItem("token", token);
 
