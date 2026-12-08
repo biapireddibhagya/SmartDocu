@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import axios from "axios";
+import api from "./api";
 
 function Login({ onLogin, onShowSignup }) {
   const [email, setEmail] = useState("");
@@ -12,11 +12,10 @@ function Login({ onLogin, onShowSignup }) {
     setError("");
 
     try {
-      const response = await axios.post(
-        "http://localhost:5000/api/login",
-        { email, password }
-      );
-
+     const response = await api.post("/login", {
+  email,
+  password
+});
       const token = response.data.token;
       localStorage.setItem("token", token);
 
