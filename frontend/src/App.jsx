@@ -44,9 +44,7 @@ import "./App.css";
 
 function App() {
     // RESET PASSWORD PAGE
-  if (window.location.pathname.startsWith("/reset-password/")) {
-    return <ResetPassword />;
-  }
+ 
   // AUTHENTICATION STATES
   const [token, setToken] = useState(
     () => localStorage.getItem("token")
@@ -81,6 +79,10 @@ function App() {
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
 
+    // RESET PASSWORD PAGE
+if (window.location.pathname.startsWith("/reset-password/")) {
+  return <ResetPassword />;
+}
     return () => {
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
