@@ -30,6 +30,7 @@ import {
 
 import Login from "./components/Login";
 import Signup from "./components/Signup";
+import ResetPassword from "./components/ResetPassword";
 import ImageCompressor from "./ImageCompressor";
 import PDFCompressor from "./PDFCompressor";
 import DocumentViewer from "./DocumentViewer";
@@ -42,6 +43,10 @@ import api from "./api";
 import "./App.css";
 
 function App() {
+    // RESET PASSWORD PAGE
+  if (window.location.pathname.startsWith("/reset-password/")) {
+    return <ResetPassword />;
+  }
   // AUTHENTICATION STATES
   const [token, setToken] = useState(
     () => localStorage.getItem("token")

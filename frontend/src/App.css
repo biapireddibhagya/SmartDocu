@@ -1040,3 +1040,158 @@ textarea:focus {
     border-radius: 14px;
   }
 }
+
+
+/* ===== SMARTDOC PREMIUM UI ENHANCEMENTS ===== */
+
+/* Smooth page appearance */
+.main {
+  animation: pageFade 0.4s ease;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Better sidebar branding */
+.sidebar h2 {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.sidebar nav p {
+  padding: 15px 16px;
+  border: 1px solid transparent;
+}
+
+.sidebar nav p.active {
+  border-color: rgba(255,255,255,0.15);
+}
+
+/* Dashboard cards */
+.category-card,
+.tool-card {
+  position: relative;
+  overflow: hidden;
+  padding: 27px;
+  min-height: 165px;
+}
+
+.category-card::before,
+.tool-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(#4f46e5, #8b5cf6);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.category-card:hover::before,
+.tool-card:hover::before {
+  opacity: 1;
+}
+
+/* Better headings */
+.main h1,
+.main h2,
+.main h3 {
+  letter-spacing: -0.4px;
+}
+
+/* Modern document cards */
+.document-card {
+  padding: 22px;
+  border-radius: 16px;
+  transition: 0.25s ease;
+}
+
+.document-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(79,70,229,0.09);
+}
+
+/* Better document buttons */
+.document-actions button {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.document-actions button:hover {
+  transform: translateY(-2px);
+}
+
+/* Better upload area */
+.image-upload {
+  border-width: 2px;
+  border-style: dashed;
+  background: linear-gradient(135deg, #f8faff, #f1f0ff);
+  min-height: 180px;
+}
+
+.image-upload:hover {
+  transform: scale(1.01);
+}
+
+/* Better form controls */
+input,
+select,
+textarea {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.10);
+}
+
+/* Better storage panel */
+.storage {
+  border-radius: 18px;
+  padding: 25px;
+}
+
+/* Login button */
+.auth-card button {
+  letter-spacing: 0.3px;
+}
+
+/* Better empty state */
+.empty-documents {
+  border: 2px dashed #d7def0;
+  background: linear-gradient(135deg, #ffffff, #f8faff);
+}
+
+/* Mobile improvements */
+@media (max-width: 600px) {
+  .category-card,
+  .tool-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .storage {
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .documents-list {
+    gap: 15px;
+  }
+
+  .auth-card {
+    box-shadow: 0 12px 35px rgba(35,55,100,0.12);
+  }
+}
+

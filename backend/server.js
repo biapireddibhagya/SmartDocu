@@ -3,6 +3,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
+const nodemailer = require("nodemailer");
 const cors = require("cors");
 const multer = require("multer");
 require("dotenv").config();
@@ -49,10 +51,33 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true
-  }
+  },
+  resetPasswordToken: {
+  type: String,
+  default: null
+},
+resetPasswordExpires: {
+  type: Date,
+  default: null
+}
 });
 
 const User = mongoose.model("User", userSchema);
+const emailTransporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  }
+});
+
+emailTransporter.verify((error, success) => {
+  if (error) {
+    console.error("EMAIL CONNECTION FAILED:", error.message);
+  } else {
+    console.log("EMAIL SERVER CONNECTED SUCCESSFULLY");
+  }
+});
 
 // SIGNUP API
 app.post("/api/signup", async (req, res) => {
@@ -100,6 +125,119 @@ app.post("/api/signup", async (req, res) => {
 
     res.status(500).json({
       message: "Signup failed."
+    });
+  }
+});
+
+// FORGOT PASSWORD API
+app.post("/api/forgot-password", async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    if (!email) {
+      return res.status(400).json({
+        message: "Please enter your email."
+      });
+    }
+
+    const user = await User.findOne({
+      email: email.toLowerCase().trim()
+    });
+
+    // Same response for existing and non-existing accounts
+    if (!user) {
+      return res.json({
+        message: "If the account exists, a reset email will be sent."
+      });
+    }
+
+    const resetToken = crypto.randomBytes(32).toString("hex");
+
+    user.resetPasswordToken = crypto
+      .createHash("sha256")
+      .update(resetToken)
+      .digest("hex");
+
+    user.resetPasswordExpires = Date.now() + 15 * 60 * 1000;
+
+    await user.save();
+
+    const resetLink =
+      `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
+
+    try {
+      await emailTransporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to: user.email,
+        subject: "SmartDoc Password Reset",
+        text: `Use this link to reset your SmartDoc password. It expires in 15 minutes: ${resetLink}`
+      });
+    } catch (emailError) {
+      user.resetPasswordToken = null;
+      user.resetPasswordExpires = null;
+      await user.save();
+
+      throw emailError;
+    }
+
+    res.json({
+      message: "If the account exists, a reset email will be sent."
+    });
+
+  } catch (error) {
+    console.error("Forgot password error:", error.message);
+
+    res.status(500).json({
+      message: "Unable to process password reset request."
+    });
+  }
+});
+
+
+ // RESET PASSWORD API
+app.post("/api/reset-password/:token", async (req, res) => {
+  try {
+    const { password } = req.body;
+    const { token } = req.params;
+
+    if (!password || password.length < 6) {
+      return res.status(400).json({
+        message: "Password must contain at least 6 characters."
+      });
+    }
+
+    const hashedToken = crypto
+      .createHash("sha256")
+      .update(token)
+      .digest("hex");
+
+    const user = await User.findOne({
+      resetPasswordToken: hashedToken,
+      resetPasswordExpires: { $gt: Date.now() }
+    });
+
+    if (!user) {
+      return res.status(400).json({
+        message: "Reset link is invalid or expired."
+      });
+    }
+
+    user.password = await bcrypt.hash(password, 10);
+
+    user.resetPasswordToken = null;
+    user.resetPasswordExpires = null;
+
+    await user.save();
+
+    res.json({
+      message: "Password reset successful. Please login."
+    });
+
+  } catch (error) {
+    console.error("Reset password error:", error);
+
+    res.status(500).json({
+      message: "Password reset failed."
     });
   }
 });
