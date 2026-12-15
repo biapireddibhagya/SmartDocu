@@ -80,9 +80,7 @@ function App() {
     window.addEventListener("offline", handleOffline);
 
     // RESET PASSWORD PAGE
-if (window.location.pathname.startsWith("/reset-password/")) {
-  return <ResetPassword />;
-}
+
     return () => {
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
@@ -559,7 +557,9 @@ if (window.location.pathname.startsWith("/reset-password/")) {
       setImporting(false);
     }
   };
-
+if (window.location.pathname.startsWith("/reset-password/")) {
+  return <ResetPassword />;
+}
   // LOGIN / SIGNUP PAGE
   if (!token) {
     if (authPage === "signup") {
