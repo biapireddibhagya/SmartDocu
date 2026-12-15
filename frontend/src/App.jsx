@@ -912,7 +912,16 @@ if (window.location.pathname.startsWith("/reset-password/")) {
           >
             {isOnline ? "● Online" : "● Offline Mode"}
           </p>
-
+          <button
+  className="mobile-documents-btn"
+  onClick={() => {
+    setFilterCategory("All");
+    setPage("documents");
+  }}
+>
+  <FolderOpen size={18} />
+  My Documents
+</button>
           <button
             className="upload-btn"
             onClick={() => fileInputRef.current.click()}

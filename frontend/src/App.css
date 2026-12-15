@@ -1512,3 +1512,24 @@ textarea {
   }
 }
 
+/* My Documents button - Mobile only */
+
+.mobile-documents-btn {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .mobile-documents-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    font-size: 15px;
+  }
+}
