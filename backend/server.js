@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 const cors = require("cors");
 const multer = require("multer");
 require("dotenv").config();
@@ -63,21 +63,9 @@ resetPasswordExpires: {
 });
 
 const User = mongoose.model("User", userSchema);
-const emailTransporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  }
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
-emailTransporter.verify((error, success) => {
-  if (error) {
-    console.error("EMAIL CONNECTION FAILED:", error.message);
-  } else {
-    console.log("EMAIL SERVER CONNECTED SUCCESSFULLY");
-  }
-});
+
 
 // SIGNUP API
 app.post("/api/signup", async (req, res) => {
@@ -166,12 +154,16 @@ app.post("/api/forgot-password", async (req, res) => {
       `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
 
     try {
-      await emailTransporter.sendMail({
-        from: process.env.EMAIL_USER,
-        to: user.email,
-        subject: "SmartDoc Password Reset",
-        text: `Use this link to reset your SmartDoc password. It expires in 15 minutes: ${resetLink}`
-      });
+     const { data, error } = await resend.emails.send({
+  from: "SmartDoc <onboarding@resend.dev>",
+  to: user.email,
+  subject: "SmartDoc Password Reset",
+  text: `Use this link to reset your SmartDoc password. It expires in 15 minutes: ${resetLink}`
+});
+
+if (error) {
+  throw new Error(error.message);
+}
     } catch (emailError) {
       user.resetPasswordToken = null;
       user.resetPasswordExpires = null;

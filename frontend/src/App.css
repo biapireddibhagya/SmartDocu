@@ -1195,3 +1195,320 @@ textarea:focus {
   }
 }
 
+/* =================================
+   SMARTDOC MOBILE RESPONSIVE DESIGN
+================================= */
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #f4f7fb;
+  color: #142b4a;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.main {
+  min-width: 0;
+  width: 100%;
+  padding: 30px;
+}
+
+/* Header */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  color: #142b4a;
+}
+
+header p {
+  color: #718096;
+}
+
+/* Upload button */
+
+.upload-btn {
+  min-height: 48px;
+  padding: 13px 20px;
+  border-radius: 12px;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* Category dropdown */
+
+.category-select {
+  min-height: 46px;
+  margin: 0 8px 8px 0;
+  border-radius: 10px;
+  max-width: 100%;
+}
+
+/* Search */
+
+.search-box,
+.documents-search {
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-box input,
+.documents-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 4px;
+  background: transparent !important;
+  color: #142b4a !important;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+.search-box input::placeholder,
+.documents-search input::placeholder {
+  color: #94a3b8;
+}
+
+/* Category cards */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.category-card {
+  min-width: 0;
+  min-height: 155px;
+  padding: 22px 16px;
+  border-radius: 18px;
+  background: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-card svg {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 5px;
+}
+
+.category-card h3 {
+  font-size: 17px;
+  margin: 10px 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.category-card p {
+  color: #718096;
+  font-size: 14px;
+}
+
+/* Document cards */
+
+.document-card,
+.documents-list .image-details {
+  min-width: 0;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.document-info {
+  min-width: 0;
+}
+
+.document-info h3 {
+  overflow-wrap: anywhere;
+}
+
+/* Forms */
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+  .sidebar {
+    width: 190px;
+  }
+
+  .main {
+    padding: 24px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    padding: 20px 16px;
+    width: 100%;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  header p {
+    font-size: 14px;
+  }
+
+  .upload-btn {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .category-select {
+    width: fit-content;
+    min-width: 145px;
+  }
+
+  header button {
+    max-width: 100%;
+    width: fit-content;
+    min-height: 40px;
+    padding: 10px 14px;
+  }
+
+  .search-box,
+  .documents-search {
+    margin: 18px 0 24px;
+    padding: 12px 14px;
+    min-height: 54px;
+  }
+
+  .categories {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .category-card {
+    min-height: 140px;
+    padding: 18px;
+  }
+
+  .category-card h3 {
+    margin-top: 8px;
+    font-size: 17px;
+  }
+
+  .tools {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tool-card {
+    padding: 20px;
+  }
+
+  .documents-header {
+    gap: 12px;
+  }
+
+  .document-card {
+    padding: 14px;
+  }
+
+  .document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .document-actions button {
+    min-height: 40px;
+  }
+
+  .compressor {
+    margin: 12px auto;
+    padding: 18px;
+  }
+
+  .image-upload {
+    min-height: 145px;
+    padding: 22px 12px;
+  }
+
+  .storage {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .auth-container {
+    min-height: 100vh;
+    padding: 18px;
+  }
+
+  .auth-card {
+    padding: 30px 22px;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 360px) {
+  .main {
+    padding: 16px 12px;
+  }
+
+  .category-card {
+    min-height: 125px;
+  }
+
+  .auth-card {
+    padding: 25px 17px;
+  }
+}
+
