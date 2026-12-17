@@ -1533,3 +1533,68 @@ textarea {
     font-size: 15px;
   }
 }
+
+
+/* Password visibility icon fix */
+
+.auth-card .password-field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  margin-bottom: 25px;
+  border: 1px solid #dce2ee;
+  border-radius: 11px;
+  background: #f8faff;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.auth-card .password-field input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 15px;
+  border: none !important;
+  outline: none;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.auth-card .password-field:focus-within {
+  border-color: #526fe5;
+  box-shadow: 0 0 0 3px rgba(82, 111, 229, 0.12);
+}
+
+.auth-card .password-field .password-toggle {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px !important;
+  min-width: 48px;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #142b4a !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transform: none !important;
+}
+
+.auth-card .password-field .password-toggle svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  stroke: #142b4a;
+}
+
+.auth-card .password-field .password-toggle:hover {
+  background: #edf2ff !important;
+  transform: none !important;
+}

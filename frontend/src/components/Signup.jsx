@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import api from "../api";
 
 function Signup({ onShowLogin }) {
@@ -8,6 +9,7 @@ function Signup({ onShowLogin }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSignup = async (e) => {
     e.preventDefault();
@@ -15,16 +17,17 @@ function Signup({ onShowLogin }) {
     setSuccess("");
 
     try {
-     await api.post("/signup", {
-  name,
-  email,
-  password
-});
+      await api.post("/signup", {
+        name,
+        email,
+        password
+      });
 
       setSuccess("Account created successfully! Please login.");
       setName("");
       setEmail("");
       setPassword("");
+      setShowPassword(false);
     } catch (err) {
       setError(
         err.response?.data?.message || "Signup failed. Please try again."
@@ -60,14 +63,67 @@ function Signup({ onShowLogin }) {
         />
 
         <label>Password</label>
-        <input
-          type="password"
-          placeholder="Create a password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          minLength={6}
-          required
-        />
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            width: "100%",
+            height: "45px",
+            border: "1px solid #ccc",
+            borderRadius: "6px",
+            backgroundColor: "#fff",
+            boxSizing: "border-box",
+            overflow: "hidden"
+          }}
+        >
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Create a password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            minLength={6}
+            required
+            style={{
+              flex: "1",
+              minWidth: "0",
+              width: "0",
+              height: "100%",
+              padding: "0 12px",
+              margin: "0",
+              border: "none",
+              outline: "none",
+              boxShadow: "none",
+              background: "transparent",
+              boxSizing: "border-box"
+            }}
+          />
+
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            style={{
+              flexShrink: "0",
+              width: "44px",
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "0",
+              margin: "0",
+              border: "none",
+              borderRadius: "0",
+              outline: "none",
+              boxShadow: "none",
+              background: "transparent",
+              color: "#142b4a",
+              cursor: "pointer"
+            }}
+          >
+            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </button>
+        </div>
 
         <button type="submit">Sign Up</button>
 

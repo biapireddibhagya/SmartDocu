@@ -54,50 +54,6 @@ function ResetPassword() {
     }
   };
 
-  const passwordBoxStyle = {
-    display: "flex",
-    alignItems: "center",
-    width: "100%",
-    height: "45px",
-    border: "1px solid #ccc",
-    borderRadius: "6px",
-    backgroundColor: "#fff",
-    boxSizing: "border-box",
-    overflow: "hidden"
-  };
-
-  const inputStyle = {
-    flex: "1",
-    minWidth: "0",
-    width: "0",
-    height: "100%",
-    padding: "0 12px",
-    margin: "0",
-    border: "none",
-    outline: "none",
-    boxShadow: "none",
-    background: "transparent",
-    boxSizing: "border-box"
-  };
-
-  const eyeButtonStyle = {
-    flexShrink: "0",
-    width: "44px",
-    height: "100%",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: "0",
-    margin: "0",
-    border: "none",
-    borderRadius: "0",
-    outline: "none",
-    boxShadow: "none",
-    background: "transparent",
-    color: "#142b4a",
-    cursor: "pointer"
-  };
-
   return (
     <div className="auth-container">
       <form className="auth-card" onSubmit={handleReset}>
@@ -105,11 +61,11 @@ function ResetPassword() {
         <p>Enter your new SmartDoc password.</p>
 
         {error && <p className="auth-error">{error}</p>}
-        {message && <p>{message}</p>}
+        {message && <p className="auth-success">{message}</p>}
 
         <label>New Password</label>
 
-        <div style={passwordBoxStyle}>
+        <div className="password-field">
           <input
             type={showPassword ? "text" : "password"}
             placeholder="Enter new password"
@@ -117,22 +73,21 @@ function ResetPassword() {
             onChange={(e) => setPassword(e.target.value)}
             minLength={6}
             required
-            style={inputStyle}
           />
 
           <button
             type="button"
-            onClick={() => setShowPassword((prev) => !prev)}
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            style={eyeButtonStyle}
           >
-            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            {showPassword ? <EyeOff size={21} /> : <Eye size={21} />}
           </button>
         </div>
 
         <label>Confirm Password</label>
 
-        <div style={passwordBoxStyle}>
+        <div className="password-field">
           <input
             type={showConfirmPassword ? "text" : "password"}
             placeholder="Confirm new password"
@@ -140,23 +95,24 @@ function ResetPassword() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             minLength={6}
             required
-            style={inputStyle}
           />
 
           <button
             type="button"
-            onClick={() => setShowConfirmPassword((prev) => !prev)}
+            className="password-toggle"
+            onClick={() =>
+              setShowConfirmPassword(!showConfirmPassword)
+            }
             aria-label={
               showConfirmPassword
                 ? "Hide confirm password"
                 : "Show confirm password"
             }
-            style={eyeButtonStyle}
           >
             {showConfirmPassword ? (
-              <EyeOff size={20} />
+              <EyeOff size={21} />
             ) : (
-              <Eye size={20} />
+              <Eye size={21} />
             )}
           </button>
         </div>
