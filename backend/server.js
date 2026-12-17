@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
-const { Resend } = require("resend");
+
 const cors = require("cors");
 const multer = require("multer");
 require("dotenv").config();
@@ -63,7 +63,46 @@ resetPasswordExpires: {
 });
 
 const User = mongoose.model("User", userSchema);
-const resend = new Resend(process.env.RESEND_API_KEY);
+
+// BREVO EMAIL SERVICE
+async function sendPasswordResetEmail(to, resetLink) {
+  if (!process.env.BREVO_API_KEY) {
+    throw new Error("BREVO_API_KEY is missing.");
+  }
+
+  const response = await fetch(
+    "https://api.brevo.com/v3/smtp/email",
+    {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "api-key": process.env.BREVO_API_KEY,
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({
+        sender: {
+          name: "SmartDoc",
+          email: "biapireddibhagya@gmail.com"
+        },
+        to: [{ email: to }],
+        subject: "SmartDoc Password Reset",
+        textContent:
+          `Use this link to reset your SmartDoc password. It expires in 15 minutes: ${resetLink}`
+      })
+    }
+  );
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(
+      result.message || "Brevo email sending failed."
+    );
+  }
+
+  return result;
+}
+
 
 
 
@@ -154,16 +193,7 @@ app.post("/api/forgot-password", async (req, res) => {
       `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
 
     try {
-     const { data, error } = await resend.emails.send({
-  from: "SmartDoc <onboarding@resend.dev>",
-  to: user.email,
-  subject: "SmartDoc Password Reset",
-  text: `Use this link to reset your SmartDoc password. It expires in 15 minutes: ${resetLink}`
-});
-
-if (error) {
-  throw new Error(error.message);
-}
+    await sendPasswordResetEmail(user.email, resetLink);
     } catch (emailError) {
       user.resetPasswordToken = null;
       user.resetPasswordExpires = null;
